@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="__LOGO__" alt="" class="logo">
+  <div class="ttl"><b>__NAME__</b><small id="status">Ativado</small></div>
+  <label class="sw big"><input type="checkbox" data-k="enabled"><i></i></label>
+</header>
+
+<main id="main">
+  <div class="presets">
+    <button data-preset="maximo" title="Tudo desfocado, inclusive campo de digitação e lista inteira">Máximo</button>
+    <button data-preset="equilibrado" title="Padrão recomendado">Equilibrado</button>
+    <button data-preset="conversa" title="Só o conteúdo das mensagens">Só conversa</button>
+    <button data-preset="apresentacao" title="Para compartilhar tela: nada revela com o mouse, só segurando a tecla">Apresentação</button>
+  </div>
+
+  <details open>
+    <summary>Modo foco</summary>
+    <label class="row"><span>Esconder a barra de conversas<small>só a conversa aberta fica na tela</small></span><span class="sw"><input type="checkbox" data-k="focus"><i></i></span></label>
+    <div class="row sub col" data-dep="focus"><span>Como mostrar a barra</span>
+      <div class="fx-seg" data-seg="focusReveal"><button data-v="button">Botão</button><button data-v="hover">Passar o mouse</button><button data-v="both">Os dois</button></div></div>
+  </details>
+
+  <details open>
+    <summary>O que desfocar</summary>
+    <label class="row"><span>Mensagens da conversa</span><span class="sw"><input type="checkbox" data-k="msgs"><i></i></span></label>
+    <div class="row sub" data-dep="msgs"><span>Forma</span>
+      <div class="fx-seg seg-sm" data-seg="msgMode"><button data-v="bubble">Bolha inteira</button><button data-v="text">Só o texto</button></div></div>
+    <label class="row"><span>Mídias<small>fotos, vídeos, figurinhas, GIFs, links</small></span><span class="sw"><input type="checkbox" data-k="media"><i></i></span></label>
+    <label class="row"><span>Nomes na lista de conversas</span><span class="sw"><input type="checkbox" data-k="lname"><i></i></span></label>
+    <label class="row"><span>Prévia da última mensagem</span><span class="sw"><input type="checkbox" data-k="lprev"><i></i></span></label>
+    <label class="row"><span>Lista inteira<small>modo robusto, cobre tudo da lista</small></span><span class="sw"><input type="checkbox" data-k="lall"><i></i></span></label>
+    <label class="row"><span>Fotos de perfil</span><span class="sw"><input type="checkbox" data-k="photos"><i></i></span></label>
+    <label class="row"><span>Topo da conversa<small>nome, foto e status do contato</small></span><span class="sw"><input type="checkbox" data-k="header"><i></i></span></label>
+    <label class="row"><span>Campo de digitação</span><span class="sw"><input type="checkbox" data-k="input"><i></i></span></label>
+    <label class="row"><span>Janelas pop-up<small>encaminhar, visualizador, diálogos</small></span><span class="sw"><input type="checkbox" data-k="panels"><i></i></span></label>
+  </details>
+
+  <details open>
+    <summary>Como revelar</summary>
+    <label class="row"><span>Passar o mouse revela</span><span class="sw"><input type="checkbox" data-k="hover"><i></i></span></label>
+    <label class="row sub col" data-dep="hover"><span>Atraso para revelar: <b data-out="delay"></b> ms<small>evita revelar sem querer ao passar o mouse</small></span>
+      <input type="range" data-k="delay" min="0" max="1000" step="50"></label>
+    <label class="row"><span>Mostrar campo enquanto digito</span><span class="sw"><input type="checkbox" data-k="typing"><i></i></span></label>
+    <label class="row"><span>Segurar tecla revela tudo</span>
+      <select data-k="peekKey"><option value="">Desligado</option><option value="Control">Ctrl</option><option value="Shift">Shift</option></select></label>
+    <label class="row"><span>Preto e branco junto</span><span class="sw"><input type="checkbox" data-k="gray"><i></i></span></label>
+    <label class="row col"><span>Intensidade (textos): <b data-out="blur"></b> px</span>
+      <input type="range" data-k="blur" min="2" max="20" step="1"></label>
+    <label class="row col"><span>Intensidade (mídias): <b data-out="blurMedia"></b> px</span>
+      <input type="range" data-k="blurMedia" min="2" max="30" step="1"></label>
+  </details>
+
+  <details open>
+    <summary>Proteção automática</summary>
+    <label class="row"><span>Desfocar tudo ao sair do WhatsApp<small>mouse fora da janela ou foco em outro app</small></span><span class="sw"><input type="checkbox" data-k="away"><i></i></span></label>
+    <label class="row"><span>Após inatividade</span>
+      <select data-k="idle" data-num>
+        <option value="0">Desligado</option><option value="15">15 s</option><option value="30">30 s</option>
+        <option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option><option value="600">10 min</option>
+      </select></label>
+    <label class="row sub" data-dep="idle"><span>Ação</span>
+      <select data-k="idleAction"><option value="blur">Desfocar tudo</option><option value="curtain">Cortina (bloqueio)</option></select></label>
+    <label class="row"><span>Ocultar contador de não lidas na aba</span><span class="sw"><input type="checkbox" data-k="titleCount"><i></i></span></label>
+  </details>
+
+  <details>
+    <summary>Cortina e PIN</summary>
+    <p class="note">A cortina cobre o WhatsApp com uma tela neutra. Com PIN, só sai digitando o PIN. É proteção visual, não substitui bloquear o Windows (Win+L).</p>
+    <button id="curtainNow" class="wide">Ativar cortina agora</button>
+    <div class="pin">
+      <input type="password" id="pin" inputmode="numeric" placeholder="Novo PIN (4+ dígitos)" autocomplete="off">
+      <button id="pinSave">Salvar</button>
+    </div>
+    <div class="pinrow"><span id="pinState"></span><button id="pinClear" class="link fx-hold" data-hold-ms="650">Remover PIN</button></div>
+  </details>
+
+  <footer>
+    <div id="keys"></div>
+    <div class="links"><button id="shortcuts" class="link">Alterar atalhos</button> · <button id="reset" class="link fx-hold" data-hold-ms="650">Restaurar padrão</button></div>
+  </footer>
+</main>
+<script src="defaults.js"></script>
+<script src="fx.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
